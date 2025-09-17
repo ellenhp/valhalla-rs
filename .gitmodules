@@ -1,3 +1,15 @@
 [submodule "libvalhalla/valhalla"]
 	path = valhalla
 	url = https://github.com/valhalla/valhalla.git
+[submodule "boost_for_android"]
+	path = boost_for_android
+	url = https://github.com/moritz-wundke/Boost-for-Android
+[submodule "lz4"]
+	path = lz4
+	url = https://github.com/lz4/lz4
+[submodule "protobuf"]
+	path = protobuf
+	url = https://github.com/protocolbuffers/protobuf
+[submodule "zlib"]
+	path = zlib
+	url = https://github.com/madler/zlib
