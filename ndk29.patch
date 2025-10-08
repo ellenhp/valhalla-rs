@@ -1,0 +1,17 @@
+diff --git a/build-android.sh b/build-android.sh
+index 81117ce..107ec38 100755
+--- a/build-android.sh
++++ b/build-android.sh
+@@ -421,8 +421,10 @@ case "$NDK_RN" in
+ 		CONFIG_VARIANT=ndk23
+ 		;;
+ 	*)
+-		echo "Undefined or not supported Android NDK version: $NDK_RN"
+-		exit 1
++		TOOLCHAIN=${TOOLCHAIN:-llvm}
++		CXXPATH=$AndroidNDKRoot/toolchains/${TOOLCHAIN}/prebuilt/${PlatformOS}-x86_64/bin/clang++
++		TOOLSET=clang
++		CONFIG_VARIANT=ndk23
+ esac
+ 
+ if [ -n "${AndroidSourcesDetected}" -a "${TOOLSET}" '!=' "clang" ]; then # Overwrite CXXPATH if we are building from Android sources

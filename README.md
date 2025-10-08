@@ -1,5 +1,9 @@
 # About
 
+This is a fork of [valhalla-rs](https://github.com/kinkard/valhalla-rs) designed specifically for building on Android. It cross-compiles a bunch of submodules and the main valhalla 
+
+## Original README.md
+
 C++-to-Rust bindings for [Valhalla](https://github.com/valhalla/valhalla) Routing Engine, powered by [cxx](http://cxx.rs).
 
 `valhalla-rs` provides drop-in infrastructure (`cargo add valhalla` and you're ready) for utility projects that need to access Valhalla's road graph data, expose additional Valhalla functionality, or benefit from calling Valhalla's routing engine in-process.

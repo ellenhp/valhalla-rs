@@ -2,73 +2,116 @@ use miniserde::{Deserialize, json};
 use std::fs;
 use std::path::Path;
 
-fn build_zlib_for_android(target_arch: &str, build_type: &str) -> (std::path::PathBuf, std::path::PathBuf) {
+fn build_zlib_for_android(
+    target_arch: &str,
+    build_type: &str,
+) -> (std::path::PathBuf, std::path::PathBuf) {
     let current_dir = std::env::current_dir().expect("Failed to get current directory");
-    let zlib_android_dir = current_dir.join("target").join("zlib_android").join(target_arch);
-    
+    let zlib_android_dir = current_dir
+        .join("target")
+        .join("zlib_android")
+        .join(target_arch);
+
     // Check if zlib libraries are already built
     let zlib_lib_dir = zlib_android_dir.join("lib");
     let zlib_include_dir = zlib_android_dir.join("include");
-    
+
     if zlib_lib_dir.exists() && zlib_include_dir.exists() {
-        println!("cargo:warning=Using existing zlib build for {}", target_arch);
+        println!(
+            "cargo:warning=Using existing zlib build for {}",
+            target_arch
+        );
         return (zlib_include_dir, zlib_lib_dir);
     }
-    
+
     // Build zlib libraries for Android
-    println!("cargo:warning=Building zlib libraries for Android {}", target_arch);
+    println!(
+        "cargo:warning=Building zlib libraries for Android {}",
+        target_arch
+    );
     let _zlib_android_dst = cmake::Config::new("zlib")
         .define("CMAKE_BUILD_TYPE", build_type)
         .define("CMAKE_INSTALL_PREFIX", &zlib_android_dir)
         .build_target("install")
-        .out_dir(&current_dir.join("target").join("zlib_android_build").join(target_arch))
+        .out_dir(
+            &current_dir
+                .join("target")
+                .join("zlib_android_build")
+                .join(target_arch),
+        )
         .build();
-    
+
     (zlib_include_dir, zlib_lib_dir)
 }
 
-fn build_lz4_for_android(target_arch: &str, build_type: &str) -> (std::path::PathBuf, std::path::PathBuf) {
+fn build_lz4_for_android(
+    target_arch: &str,
+    build_type: &str,
+) -> (std::path::PathBuf, std::path::PathBuf) {
     let current_dir = std::env::current_dir().expect("Failed to get current directory");
-    let lz4_android_dir = current_dir.join("target").join("lz4_android").join(target_arch);
-    
+    let lz4_android_dir = current_dir
+        .join("target")
+        .join("lz4_android")
+        .join(target_arch);
+
     // Check if lz4 libraries are already built
     let lz4_lib_dir = lz4_android_dir.join("lib");
     let lz4_include_dir = lz4_android_dir.join("include");
-    
+
     if lz4_lib_dir.exists() && lz4_include_dir.exists() {
         println!("cargo:warning=Using existing lz4 build for {}", target_arch);
         return (lz4_include_dir, lz4_lib_dir);
     }
-    
+
     // Build lz4 libraries for Android
-    println!("cargo:warning=Building lz4 libraries for Android {}", target_arch);
+    println!(
+        "cargo:warning=Building lz4 libraries for Android {}",
+        target_arch
+    );
     let _lz4_android_dst = cmake::Config::new("lz4/build/cmake")
         .define("CMAKE_BUILD_TYPE", build_type)
         .define("LZ4_BUILD_CLI", "OFF")
         .define("LZ4_BUILD_LEGACY_LZ4C", "OFF")
         .define("CMAKE_INSTALL_PREFIX", &lz4_android_dir)
         .build_target("install")
-        .out_dir(&current_dir.join("target").join("lz4_android_build").join(target_arch))
+        .out_dir(
+            &current_dir
+                .join("target")
+                .join("lz4_android_build")
+                .join(target_arch),
+        )
         .build();
-    
+
     (lz4_include_dir, lz4_lib_dir)
 }
 
-fn build_protobuf_for_android(target_arch: &str, build_type: &str) -> (std::path::PathBuf, std::path::PathBuf) {
+fn build_protobuf_for_android(
+    target_arch: &str,
+    build_type: &str,
+) -> (std::path::PathBuf, std::path::PathBuf) {
     let current_dir = std::env::current_dir().expect("Failed to get current directory");
-    let protobuf_android_dir = current_dir.join("target").join("protobuf_android").join(target_arch);
-    
+    let protobuf_android_dir = current_dir
+        .join("target")
+        .join("protobuf_android")
+        .join(target_arch);
+
     // Check if protobuf libraries are already built
     let protobuf_lib_dir = protobuf_android_dir.join("lib");
     let protobuf_include_dir = protobuf_android_dir.join("include");
-    
+
     if protobuf_lib_dir.exists() && protobuf_include_dir.exists() {
-        println!("cargo:warning=Using existing protobuf build for {}", target_arch);
+        println!(
+            "cargo:warning=Using existing protobuf build for {}",
+            target_arch
+        );
         return (protobuf_include_dir, protobuf_lib_dir);
     }
-    
+
     // Build protobuf libraries for Android (protoc will be system protoc)
-    println!("cargo:warning=Building protobuf libraries for Android {}", target_arch);
+    println!(
+        "cargo:warning=Building protobuf libraries for Android {}",
+        target_arch
+    );
     let _protobuf_android_dst = cmake::Config::new("protobuf/cmake")
         .define("CMAKE_BUILD_TYPE", build_type)
         .define("protobuf_BUILD_TESTS", "OFF")
@@ -77,9 +120,14 @@ fn build_protobuf_for_android(target_arch: &str, build_type: &str) -> (std::path
         .define("protobuf_BUILD_LIBPROTOC", "OFF")
         .define("CMAKE_INSTALL_PREFIX", &protobuf_android_dir)
         .build_target("install")
-        .out_dir(&current_dir.join("target").join("protobuf_android_build").join(target_arch))
+        .out_dir(
+            &current_dir
+                .join("target")
+                .join("protobuf_android_build")
+                .join(target_arch),
+        )
         .build();
-    
+
     (protobuf_include_dir, protobuf_lib_dir)
 }
 
@@ -118,42 +166,61 @@ fn main() {
         .build_target("valhalla");
 
     // Configure Boost paths for Android builds
-    if std::env::var("TARGET").unwrap_or_default().contains("android") {
-        let target_arch = if std::env::var("TARGET").unwrap_or_default().contains("armv7") {
+    if std::env::var("TARGET")
+        .unwrap_or_default()
+        .contains("android")
+    {
+        let target_arch = if std::env::var("TARGET")
+            .unwrap_or_default()
+            .contains("armv7")
+        {
             "armeabi-v7a"
-        } else if std::env::var("TARGET").unwrap_or_default().contains("aarch64") {
+        } else if std::env::var("TARGET")
+            .unwrap_or_default()
+            .contains("aarch64")
+        {
             "arm64-v8a"
         } else if std::env::var("TARGET").unwrap_or_default().contains("i686") {
             "x86"
-        } else if std::env::var("TARGET").unwrap_or_default().contains("x86_64") {
+        } else if std::env::var("TARGET")
+            .unwrap_or_default()
+            .contains("x86_64")
+        {
             "x86_64"
         } else {
             "armeabi-v7a" // default fallback
         };
-        
+
         let current_dir = std::env::current_dir().expect("Failed to get current directory");
-        let boost_root = current_dir.join("boost_for_android/build/out").join(target_arch);
+        let boost_root = current_dir
+            .join("boost_for_android/build/out")
+            .join(target_arch);
         let boost_include_dir = boost_root.join("include/boost-1_85");
         let boost_library_dir = boost_root.join("lib");
-        
+
         // Build dependencies for Android
         let (zlib_include_dir, zlib_lib_dir) = build_zlib_for_android(target_arch, build_type);
         let (lz4_include_dir, lz4_lib_dir) = build_lz4_for_android(target_arch, build_type);
-        let (protobuf_include_dir, protobuf_lib_dir) = build_protobuf_for_android(target_arch, build_type);
-        
+        let (protobuf_include_dir, protobuf_lib_dir) =
+            build_protobuf_for_android(target_arch, build_type);
+
         cmake_config
             .define("Boost_INCLUDE_DIR", &boost_include_dir)
             .define("Boost_LIBRARY_DIR", &boost_library_dir)
+            .define("Boost_ROOT", &boost_root)
             .define("BOOST_ROOT", &boost_root)
             .define("Boost_NO_SYSTEM_PATHS", "ON")
             // Use locally built protobuf libraries for Android with system protoc
             .define("Protobuf_INCLUDE_DIR", &protobuf_include_dir)
             .define("Protobuf_LIBRARY", protobuf_lib_dir.join("libprotobuf.a"))
-            .define("Protobuf_LITE_LIBRARY", protobuf_lib_dir.join("libprotobuf-lite.a"))
+            .define(
+                "Protobuf_LITE_LIBRARY",
+                protobuf_lib_dir.join("libprotobuf-lite.a"),
+            )
             .define("Protobuf_PROTOC_EXECUTABLE", "/usr/bin/protoc") // Use system protoc
             // Use locally built zlib for Android
             .define("ZLIB_INCLUDE_DIR", &zlib_include_dir)
-            .define("ZLIB_LIBRARY", zlib_lib_dir.join("libz.a"))
+            .define("ZLIB_LIBRARIES", zlib_lib_dir.join("libz.a"))
             // Use locally built lz4 for Android - try different variable names
             .define("LZ4_INCLUDE_DIR", &lz4_include_dir)
             .define("LZ4_LIBRARY", lz4_lib_dir.join("liblz4.so"))
@@ -173,39 +240,67 @@ fn main() {
     // Link Valhalla and its requirements via libvalhalla.pc file, generated by cmake
     let dst = dst.display().to_string();
     println!("cargo:rustc-link-search={dst}/build/src/");
-    
+
     // Configure pkg-config for cross-compilation
-    if std::env::var("TARGET").unwrap_or_default().contains("android") {
-        let target_arch = if std::env::var("TARGET").unwrap_or_default().contains("armv7") {
+    if std::env::var("TARGET")
+        .unwrap_or_default()
+        .contains("android")
+    {
+        let target_arch = if std::env::var("TARGET")
+            .unwrap_or_default()
+            .contains("armv7")
+        {
             "armeabi-v7a"
-        } else if std::env::var("TARGET").unwrap_or_default().contains("aarch64") {
+        } else if std::env::var("TARGET")
+            .unwrap_or_default()
+            .contains("aarch64")
+        {
             "arm64-v8a"
         } else if std::env::var("TARGET").unwrap_or_default().contains("i686") {
             "x86"
-        } else if std::env::var("TARGET").unwrap_or_default().contains("x86_64") {
+        } else if std::env::var("TARGET")
+            .unwrap_or_default()
+            .contains("x86_64")
+        {
             "x86_64"
         } else {
             "armeabi-v7a" // default fallback
         };
-        
+
         let current_dir = std::env::current_dir().expect("Failed to get current directory");
-        
+
         // Add library search paths for our Android-built dependencies
-        println!("cargo:rustc-link-search=native={}/target/protobuf_android/{}/lib", current_dir.display(), target_arch);
-        println!("cargo:rustc-link-search=native={}/target/zlib_android/{}/lib", current_dir.display(), target_arch);
-        println!("cargo:rustc-link-search=native={}/target/lz4_android/{}/lib", current_dir.display(), target_arch);
-        
+        println!(
+            "cargo:rustc-link-search=native={}/target/protobuf_android/{}/lib",
+            current_dir.display(),
+            target_arch
+        );
+        println!(
+            "cargo:rustc-link-search=native={}/target/zlib_android/{}/lib",
+            current_dir.display(),
+            target_arch
+        );
+        println!(
+            "cargo:rustc-link-search=native={}/target/lz4_android/{}/lib",
+            current_dir.display(),
+            target_arch
+        );
+
         // For Android, we'll manually link the libraries instead of using pkg-config
         println!("cargo:rustc-link-lib=static=valhalla");
-        
+
         // Check which protobuf library exists and link accordingly
-        let protobuf_lib_dir = current_dir.join("target").join("protobuf_android").join(target_arch).join("lib");
+        let protobuf_lib_dir = current_dir
+            .join("target")
+            .join("protobuf_android")
+            .join(target_arch)
+            .join("lib");
         if protobuf_lib_dir.join("libprotobufd.a").exists() {
             println!("cargo:rustc-link-lib=static=protobufd");
         } else {
             println!("cargo:rustc-link-lib=static=protobuf");
         }
-        
+
         println!("cargo:rustc-link-lib=static=z");
         println!("cargo:rustc-link-lib=dylib=lz4");
     } else {
