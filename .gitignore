@@ -2,3 +2,4 @@
 build/
 .cache/
 *.tar.bz2
+android/.idea

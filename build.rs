@@ -132,6 +132,13 @@ fn build_protobuf_for_android(
 }
 
 fn main() {
+    if !std::env::var("TARGET")
+        .unwrap_or_default()
+        .contains("android")
+    {
+        return;
+    }
+
     let build_type = match (
         std::env::var("PROFILE").as_deref(),
         std::env::var("DEBUG").as_deref(),
@@ -166,9 +173,7 @@ fn main() {
         .build_target("valhalla");
 
     // Configure Boost paths for Android builds
-    if std::env::var("TARGET")
-        .unwrap_or_default()
-        .contains("android")
+
     {
         let target_arch = if std::env::var("TARGET")
             .unwrap_or_default()

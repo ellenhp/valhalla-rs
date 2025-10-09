@@ -1,6 +1,6 @@
 use std::{os::unix::ffi::OsStrExt, path::Path};
 
-use crate::Error;
+use crate::lib::Error;
 
 #[cxx::bridge]
 pub(crate) mod ffi {

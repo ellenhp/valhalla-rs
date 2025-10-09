@@ -43,6 +43,13 @@ exclude = [
     "valhalla/third_party/unordered_dense/data",
 ]
 
+[lib]
+crate-type = ["cdylib"]
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "bin/uniffi-bindgen.rs"
+
 # Makes possible to run profilers with `cargo bench`, e.g. `samply record cargo bench`
 [profile.bench]
 debug = "line-tables-only"
@@ -53,6 +60,7 @@ bitflags = "2.9"
 # for fast iteration over slices of `valhalla::DirectedEdge` and `valhalla::NodeInfo`.
 cxx = { version = "=1.0.172", features = ["c++17"] }
 prost = "0.14"
+uniffi = { version = "0.29", features = [ "cli" ] }
 
 [build-dependencies]
 cmake = "0.1"
@@ -60,6 +68,7 @@ cxx-build = "=1.0.172"
 miniserde = "0.1"    # For compile_commands.json parsing
 pkg-config = "0.3"
 prost-build = "0.14"
+uniffi = { version = "0.29", features = [ "build" ] }
 
 [dev-dependencies]
 miniserde = "0.1"
